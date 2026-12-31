@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>共同研究グループ「PICNIC」 | Project Investigating Cross-cultural Networks and Influence of Comics</title>
+  <meta name="description" content="共同研究グループPICNIC（Project Investigating Cross-cultural Networks and Influence of Comics）の公式ウェブサイト。図書館データとデジタル手法で日本のマンガの国際的受容を研究しています。">
+  <meta property="og:title" content="Joint Research Group PICNIC | 共同研究グループ「PICNIC」">
+  <meta property="og:description" content="Project Investigating Cross-cultural Networks and Influence of Comics">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/logo-full.png">
+  <link rel="icon" type="image/png" href="./assets/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #15284B;
+      --navy-light: #233B66;
+      --coral: #EF4B42;
+      --teal: #009E7E;
+      --amber: #F29F2B;
+      --bg: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(21, 40, 75, 0.05);
+      --shadow-md: 0 6px 20px rgba(21, 40, 75, 0.08);
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--navy); text-decoration: none; transition: color 0.15s ease; }
+    a:hover { color: var(--teal); }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top subtle accent bar echoing logo manga panels */
+    .accent-strip {
+      height: 4px;
+      display: grid;
+      grid-template-columns: 3fr 1fr 1fr 1fr;
+    }
+    .accent-strip span:nth-child(1) { background: var(--navy); }
+    .accent-strip span:nth-child(2) { background: var(--amber); }
+    .accent-strip span:nth-child(3) { background: var(--teal); }
+    .accent-strip span:nth-child(4) { background: var(--coral); }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      display: none;
+    }
+    @media (min-width: 960px) {
+      .brand-sub { display: inline; padding-left: 10px; border-left: 1px solid var(--border-strong); }
+    }
+
+    nav.nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+    nav.nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    nav.nav-links a:hover { color: var(--teal); }
+    @media (min-width: 768px) {
+      nav.nav-links { display: flex; }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-toggle button.active {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FFF;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    @media (min-width: 768px) {
+      .mobile-menu-btn { display: none; }
+    }
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      padding: 12px 24px 20px;
+      border-top: 1px solid var(--border);
+      background: #FFF;
+      gap: 12px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { font-weight: 500; padding: 6px 0; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (min-width: 820px) {
+      .hero-grid { grid-template-columns: 1.35fr 0.85fr; gap: 56px; }
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: rgba(0, 158, 126, 0.08);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      line-height: 1.25;
+      color: var(--navy);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .hero-subtitle {
+      margin: 0 0 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy-light);
+    }
+    .hero-lead {
+      margin: 0 0 28px;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 640px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--navy-light);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+      transform: translateY(-1px);
+    }
+    .hero-logo-card {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-logo-card img {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    section.alt { background: var(--bg-subtle); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-header { margin-bottom: 36px; }
+    .section-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .section-desc {
+      margin: 10px 0 0;
+      color: var(--text-muted);
+      max-width: 720px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    @media (min-width: 820px) {
+      .about-grid { grid-template-columns: 1.35fr 0.85fr; gap: 40px; align-items: start; }
+    }
+    .about-text p { margin: 0 0 16px; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .stat-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Themes */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 680px) {
+      .themes-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .theme-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--navy);
+    }
+    .theme-card:nth-child(2) { border-top-color: var(--teal); }
+    .theme-card:nth-child(3) { border-top-color: var(--amber); }
+    .theme-card:nth-child(4) { border-top-color: var(--coral); }
+    .theme-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .theme-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+    .theme-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Members */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .member-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .member-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 2px;
+    }
+    .member-subname {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+    .member-affil {
+      font-size: 0.88rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .member-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ext-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--navy);
+      transition: all 0.15s ease;
+    }
+    .ext-pill:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+    .ext-pill.doi { border-color: rgba(0, 158, 126, 0.35); color: #007A61; background: rgba(0, 158, 126, 0.06); }
+    .ext-pill.doi:hover { background: var(--teal); border-color: var(--teal); color: #FFF; }
+    .ext-pill.slides { border-color: rgba(239, 75, 66, 0.35); color: #C63129; background: rgba(239, 75, 66, 0.06); }
+    .ext-pill.slides:hover { background: var(--coral); border-color: var(--coral); color: #FFF; }
+    .ext-pill.pdf { border-color: rgba(242, 159, 43, 0.45); color: #A66509; background: rgba(242, 159, 43, 0.09); }
+    .ext-pill.pdf:hover { background: var(--amber); border-color: var(--amber); color: #FFF; }
+
+    /* Publications */
+    .pub-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+    .filter-count {
+      display: inline-block;
+      margin-left: 5px;
+      font-size: 0.74rem;
+      opacity: 0.75;
+    }
+
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .pub-card {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .pub-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+    @media (min-width: 640px) {
+      .pub-card { grid-template-columns: 148px 1fr; gap: 22px; align-items: start; }
+    }
+
+    .pub-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .pub-thumb-wrap { aspect-ratio: 4 / 5; }
+      .pub-thumb-wrap.landscape { aspect-ratio: 4 / 3; }
+    }
+    .pub-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.25s ease;
+      display: block;
+    }
+    .pub-thumb-wrap:hover img { transform: scale(1.04); }
+    .pub-thumb-zoom {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      background: rgba(21, 40, 75, 0.78);
+      color: #FFF;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      pointer-events: none;
+    }
+    .pub-thumb-wrap:hover .pub-thumb-zoom { opacity: 1; }
+
+    /* Typographic fallback cover when no local image exists */
+    .pub-cover-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(145deg, #F8FAFC 0%, #EEF2F7 100%);
+      color: var(--navy);
+      cursor: default;
+      border-left: 4px solid var(--navy);
+    }
+    .pub-cover-fallback.cat-journal { border-left-color: var(--teal); }
+    .pub-cover-fallback.cat-intl { border-left-color: var(--coral); }
+    .pub-cover-fallback.cat-domestic { border-left-color: var(--amber); }
+    .pub-cover-fallback .fb-year {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1;
+      opacity: 0.85;
+    }
+    .pub-cover-fallback .fb-venue {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .pub-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .pub-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(21, 40, 75, 0.08);
+      color: var(--navy);
+    }
+    .pub-badge.journal { background: rgba(0, 158, 126, 0.12); color: #00735B; }
+    .pub-badge.intl { background: rgba(239, 75, 66, 0.11); color: #C22F27; }
+    .pub-badge.book { background: rgba(21, 40, 75, 0.12); color: var(--navy); }
+    .pub-badge.domestic { background: rgba(242, 159, 43, 0.16); color: #9A5B06; }
+    .pub-badge.event { background: rgba(99, 102, 241, 0.12); color: #4338CA; }
+    .pub-badge.peer { background: var(--navy); color: #FFF; }
+    .pub-date {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .pub-title {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.45;
+    }
+    .pub-authors {
+      margin: 0 0 6px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .pub-venue {
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .pub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Featured / Grant */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 780px) {
+      .featured-grid { grid-template-columns: 1.25fr 0.75fr; }
+    }
+    .feature-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .feature-box h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+    .feature-box p {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .book-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (min-width: 540px) {
+      .book-layout { grid-template-columns: 130px 1fr; }
+    }
+    .book-layout img {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 48px 0 36px;
+      font-size: 0.88rem;
+    }
+    footer a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+    footer a:hover { color: var(--amber); }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    @media (min-width: 720px) {
+      .footer-grid { grid-template-columns: 1.4fr 1fr; }
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #FFF;
+      margin-bottom: 8px;
+    }
+    .footer-brand img {
+      width: 30px;
+      height: 30px;
+      background: #FFF;
+      border-radius: 6px;
+      padding: 2px;
+    }
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 8px;
+      background: #FFF;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .lightbox-caption {
+      color: #F8FAFC;
+      font-size: 0.9rem;
+      text-align: center;
+      max-width: 700px;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: none;
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+    }
+  </style>
+</head>
+<body>
+  <div class="accent-strip"><span></span><span></span><span></span><span></span></div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="./assets/logo-mark.png" alt="PICNIC Logo">
+        <span>PICNIC</span>
+        <span class="brand-sub" data-i18n="brandSub">共同研究グループ「PICNIC」</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#about" data-i18n="navAbout">活動概要</a>
+        <a href="#themes" data-i18n="navThemes">研究テーマ</a>
+        <a href="#members" data-i18n="navMembers">メンバー</a>
+        <a href="#publications" data-i18n="navPubs">研究業績</a>
+        <a href="#featured" data-i18n="navFeatured">書籍・科研費</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" id="btn-ja" onclick="setLang('ja')">JP</button>
+          <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+        <button type="button" class="mobile-menu-btn" aria-label="Menu" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#about" onclick="toggleMobileMenu()" data-i18n="navAbout">活動概要</a>
+      <a href="#themes" onclick="toggleMobileMenu()" data-i18n="navThemes">研究テーマ</a>
+      <a href="#members" onclick="toggleMobileMenu()" data-i18n="navMembers">メンバー</a>
+      <a href="#publications" onclick="toggleMobileMenu()" data-i18n="navPubs">研究業績</a>
+      <a href="#featured" onclick="toggleMobileMenu()" data-i18n="navFeatured">書籍・科研費</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow" data-i18n="heroEyebrow">Library &amp; Information Science × Manga Studies</div>
+          <h1 data-i18n="heroTitle">共同研究グループ「PICNIC」</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">Project Investigating Cross-cultural Networks and Influence of Comics</p>
+          <p class="hero-lead" data-i18n="heroLead"></p>
+          <div class="hero-cta">
+            <a href="#publications" class="btn btn-primary" data-i18n="ctaPubs">研究業績を見る</a>
+            <a href="#about" class="btn btn-secondary" data-i18n="ctaAbout">プロジェクト概要</a>
+          </div>
+        </div>
+        <div class="hero-logo-card">
+          <img src="./assets/logo-full.png" alt="PICNIC - Project Investigating Cross-cultural Networks and Influence of Comics">
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">ABOUT</div>
+          <h2 class="section-title" data-i18n="aboutTitle">活動概要</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text" id="about-body"></div>
+          <div class="about-stats" id="about-stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research Themes -->
+    <section id="themes" class="alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">RESEARCH</div>
+          <h2 class="section-title" data-i18n="themesTitle">主な研究テーマ</h2>
+          <p class="section-desc" data-i18n="themesDesc"></p>
+        </div>
+        <div class="themes-grid" id="themes-grid"></div>
+      </div>
+    </section>
+
+    <!-- Members -->
+    <section id="members">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">MEMBERS</div>
+          <h2 class="section-title" data-i18n="membersTitle">メンバー</h2>
+          <p class="section-desc" data-i18n="membersDesc"></p>
+        </div>
+        <div class="members-grid" id="members-grid"></div>
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications" class="alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">PUBLICATIONS &amp; PRESENTATIONS</div>
+          <h2 class="section-title" data-i18n="pubsTitle">研究業績</h2>
+          <p class="section-desc" data-i18n="pubsDesc"></p>
+        </div>
+        <div class="pub-filters" id="pub-filters"></div>
+        <div class="pub-list" id="pub-list"></div>
+      </div>
+    </section>
+
+    <!-- Featured Book & Funding -->
+    <section id="featured">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">HIGHLIGHTS &amp; FUNDING</div>
+          <h2 class="section-title" data-i18n="featuredTitle">書籍・公開イベント・研究助成</h2>
+        </div>
+        <div class="featured-grid" id="featured-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="./assets/logo-mark.png" alt="PICNIC">
+            <span data-i18n="footerBrand">共同研究グループ「PICNIC」</span>
+          </div>
+          <p style="margin:0 0 10px;" data-i18n="footerFull">Project Investigating Cross-cultural Networks and Influence of Comics（マンガの異文化間ネットワークと影響力を調査するプロジェクト）</p>
+          <p style="margin:0;">
+            <span data-i18n="footerAuthorityLabel">国立国会図書館 Web NDL Authorities: </span>
+            <a href="https://id.ndl.go.jp/auth/ndlna/033408688" target="_blank" rel="noopener">id.ndl.go.jp/auth/ndlna/033408688</a>
+          </p>
+        </div>
+        <div>
+          <h4 style="margin:0 0 8px;color:#FFF;font-size:0.95rem;" data-i18n="contactTitle">お問い合わせ</h4>
+          <p style="margin:0;" data-i18n="contactBody"></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2016–2026 Joint Research Group PICNIC</span>
+        <span data-i18n="footerNote">最終更新: 2026年12月</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <button type="button" class="lightbox-close" aria-label="Close" onclick="closeLightbox()">&times;</button>
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    const UI = {
+      ja: {
+        pageTitle: '共同研究グループ「PICNIC」 | マンガの異文化間ネットワークと影響力を調査するプロジェクト',
+        brandSub: '共同研究グループ「PICNIC」',
+        navAbout: '活動概要',
+        navThemes: '研究テーマ',
+        navMembers: 'メンバー',
+        navPubs: '研究業績',
+        navFeatured: '書籍・科研費',
+        heroEyebrow: '図書館情報学 × 書誌学 × マンガ研究',
+        heroTitle: '共同研究グループ「PICNIC」',
+        heroSubtitle: 'Project Investigating Cross-cultural Networks and Influence of Comics',
+        heroLead: '日本のマンガは世界各国の図書館や読者にどのように受け入れられ、広がっているのか。図書館所蔵データ、国際典拠ファイル、ウェブ上の集合知、翻訳版コミックの画像データを用いて、マンガの国際的受容と異文化間ネットワークを実証的に研究しています。',
+        ctaPubs: '研究業績を見る',
+        ctaAbout: '活動概要',
+        aboutTitle: '活動概要',
+        aboutParas: [
+          '共同研究グループ「PICNIC」（Project Investigating Cross-cultural Networks and Influence of Comics：マンガの異文化間ネットワークと影響力を調査するプロジェクト）は、2016年より図書館情報学・書誌学・情報組織化などを専門とする研究者6名を中心に活動しています。',
+          '日本のマンガは世界中で翻訳・出版され、各国の公共図書館・大学図書館・国立図書館でも広く収集・保存される国際的な文化資源となっています。一方で、出版・翻訳・所蔵の全貌を捉える包括的な書誌や国際データ基盤は十分に整備されていません。',
+          'PICNICでは、国内外の図書館目録・所蔵データの大規模分析、VIAFや日本全国書誌・Wikipedia等を用いた翻訳書誌の構築、多言語版マンガの差分画像解析、IFLA LRMに基づくクロスメディア・メタデータ設計を組み合わせ、マンガの国際的受容を多角的に明らかにすることを目指しています。'
+        ],
+        stats: [
+          { num: '2016–', label: '活動開始年' },
+          { num: '6名', label: 'コアメンバー' },
+          { num: '21件', label: '論文・発表・書籍等' },
+          { num: '5件', label: '国際会議発表（JCDL / DH / IFLA）' }
+        ],
+        themesTitle: '主な研究テーマ',
+        themesDesc: '図書館データ・国際典拠・画像解析・メタデータ設計の4つのアプローチから、日本のマンガの国際的な広がりを調査しています。',
+        themes: [
+          {
+            title: '国内外の図書館におけるマンガ所蔵の実証分析',
+            desc: '日本の公立・大学図書館から米国議会図書館、英国公共図書館、オランダの図書館まで、目録・所蔵データを用いて収集傾向と文化的受容を定量的に分析します。'
+          },
+          {
+            title: '翻訳マンガ書誌・国際著者典拠の構築',
+            desc: '日本全国書誌やVIAF（バーチャル国際典拠ファイル）に加え、多言語版WikipediaやLibraryThingなどの集合知を統合し、国境を越えた著者・翻訳作品の同定手法を開発します。'
+          },
+          {
+            title: '翻訳版マンガの書誌学と画像差分解析',
+            desc: '同一作品の多言語版（日・英・仏など）を比較し、差分画像からセリフ・オノマトペ・注釈の文字領域を自動検出・抽出するデジタルヒューマニティーズ手法を研究しています。'
+          },
+          {
+            title: 'IFLA LRMに基づくメタデータ設計と可視化',
+            desc: 'マンガ原作から翻訳・アニメ・映画へ広がるグローバルなクロスメディア現象を捉えるため、IFLA LRM準拠の可視化向けメタデータスキーマとAI支援ワークフローを設計しています。'
+          }
+        ],
+        membersTitle: 'メンバー',
+        membersDesc: '図書館情報学・書誌学・情報組織化を専門とする6名の研究者で構成されています（五十音順）。',
+        pubsTitle: '研究業績',
+        pubsDesc: 'サムネイルをクリックすると拡大表示できます。DOI・予稿PDF・スライド等へのリンクも各項目に掲載しています。',
+        filters: [
+          { id: 'all', label: 'すべて' },
+          { id: 'journal', label: '論文・紀要・記事' },
+          { id: 'intl', label: '国際会議' },
+          { id: 'book', label: '書籍' },
+          { id: 'domestic', label: '国内学会発表' },
+          { id: 'event', label: 'イベント' }
+        ],
+        catLabels: {
+          journal: '論文・記事',
+          intl: '国際会議',
+          book: '書籍',
+          domestic: '国内発表',
+          event: 'イベント'
+        },
+        peerBadge: '査読あり',
+        zoomLabel: '拡大',
+        featuredTitle: '書籍・公開イベント・研究助成',
+        bookHeading: '『図書館のマンガを研究する：図書館情報学サイエンスカフェ講演録』',
+        bookMeta: '共同研究グループPICNIC 編著 ／ JLA Booklet no.16 ／ 日本図書館協会（2024年2月25日発行, 73p, ISBN: 978-4-8204-2311-9）',
+        bookDesc: '2023年3月に角川武蔵野ミュージアムで開催した図書館情報学サイエンスカフェの講演録に、オランダ・アメリカの図書館におけるマンガ組織化のコラムを加えて刊行しました。',
+        grantHeading: '関連する競争的資金（科研費）',
+        grantTitle: '海外図書館の大規模所蔵調査に基づく日本文化としてのマンガ受容に関する総合的研究',
+        grantMeta: '日本学術振興会 科学研究費助成事業 基盤研究(C)（課題番号: 18K11996 / JP18K11996, 2018年4月–2024年3月）',
+        grantMembers: '研究代表者: 大谷 康晴 ／ 研究分担者: 安形 輝, 江藤 正己, 杉江 典子, 安形 麻理, 橋詰 秋子',
+        footerBrand: '共同研究グループ「PICNIC」',
+        footerFull: 'Project Investigating Cross-cultural Networks and Influence of Comics（マンガの異文化間ネットワークと影響力を調査するプロジェクト）',
+        footerAuthorityLabel: '国立国会図書館 Web NDL Authorities: ',
+        contactTitle: 'お問い合わせ',
+        contactBody: '研究内容・講演・取材等に関するお問い合わせは、各メンバーの所属先または researchmap 経由にてご連絡ください。',
+        footerNote: '最終更新: 2026年12月'
+      },
+      en: {
+        pageTitle: 'Joint Research Group "PICNIC" | Project Investigating Cross-cultural Networks and Influence of Comics',
+        brandSub: 'Joint Research Group "PICNIC"',
+        navAbout: 'About',
+        navThemes: 'Research',
+        navMembers: 'Members',
+        navPubs: 'Publications',
+        navFeatured: 'Book & Grant',
+        heroEyebrow: 'Library & Information Science × Manga Studies',
+        heroTitle: 'Joint Research Group "PICNIC"',
+        heroSubtitle: 'Project Investigating Cross-cultural Networks and Influence of Comics',
+        heroLead: 'How is Japanese manga collected, read, and received in libraries around the world? PICNIC investigates the global reception and cross-cultural networks of comics using library holdings data, international authority files, web-based collective intelligence, and multilingual comic editions.',
+        ctaPubs: 'View Publications',
+        ctaAbout: 'About the Project',
+        aboutTitle: 'About PICNIC',
+        aboutParas: [
+          'PICNIC (Project Investigating Cross-cultural Networks and Influence of Comics) is a collaborative research group established in 2016 by six researchers specializing in library and information science, bibliography, and knowledge organization.',
+          'Japanese manga has evolved into a global cultural phenomenon, widely translated and increasingly collected by public, academic, and national libraries worldwide. Yet comprehensive international bibliographies and structured metadata linking original Japanese works with their translations remain scarce.',
+          'By combining large-scale analyses of domestic and overseas library holdings, multilingual bibliography construction via VIAF and Wikipedia, image-difference text extraction across translated editions, and IFLA LRM-based metadata modeling, PICNIC empirically examines how manga circulates across cultures.'
+        ],
+        stats: [
+          { num: '2016–', label: 'Active Since' },
+          { num: '6', label: 'Core Members' },
+          { num: '21', label: 'Papers, Talks & Book' },
+          { num: '5', label: 'Intl. Conferences (JCDL / DH / IFLA)' }
+        ],
+        themesTitle: 'Research Themes',
+        themesDesc: 'We investigate the global expansion and cultural reception of Japanese manga through four complementary research pillars.',
+        themes: [
+          {
+            title: 'Quantitative Analysis of Library Manga Holdings',
+            desc: 'Analyzing catalog and holdings data across Japanese public/university libraries, the Library of Congress (USA), UK public libraries, and Dutch libraries to measure collection trends and reception.'
+          },
+          {
+            title: 'Multilingual Manga Bibliographies & Authority Files',
+            desc: 'Integrating the Japanese National Bibliography and VIAF with web-based collective intelligence such as multilingual Wikipedia and LibraryThing to identify manga authors and translated editions.'
+          },
+          {
+            title: 'Bibliographical & Image-Difference Analysis',
+            desc: 'Comparing multilingual comic editions (Japanese, English, French) to automatically detect and extract dialogues, onomatopoeia, and annotations directly from page-level image differences.'
+          },
+          {
+            title: 'IFLA LRM Metadata Modeling & Visualization',
+            desc: 'Designing visualization-ready metadata schemas based on IFLA LRM and AI-assisted enrichment workflows to map global cross-media manga phenomena (translations, anime, films, and games).'
+          }
+        ],
+        membersTitle: 'Members',
+        membersDesc: 'Six researchers in library and information science, bibliography, and knowledge organization (listed alphabetically).',
+        pubsTitle: 'Publications & Presentations',
+        pubsDesc: 'Click any thumbnail to enlarge. Direct links to DOIs, proceedings PDFs, posters, and presentation slides are included where available.',
+        filters: [
+          { id: 'all', label: 'All' },
+          { id: 'journal', label: 'Journals & Articles' },
+          { id: 'intl', label: 'Intl. Conferences' },
+          { id: 'book', label: 'Books' },
+          { id: 'domestic', label: 'Domestic Talks' },
+          { id: 'event', label: 'Events' }
+        ],
+        catLabels: {
+          journal: 'Article',
+          intl: 'Intl. Conference',
+          book: 'Book',
+          domestic: 'Domestic Talk',
+          event: 'Event'
+        },
+        peerBadge: 'Peer-Reviewed',
+        zoomLabel: 'Zoom',
+        featuredTitle: 'Book, Public Event & Funding',
+        bookHeading: 'Studying Manga in Libraries (図書館のマンガを研究する)',
+        bookMeta: 'Ed. & Auth. by Joint Research Group PICNIC / JLA Booklet no. 16 / Japan Library Association (Feb 25, 2024, 73 pp., ISBN: 978-4-8204-2311-9, in Japanese)',
+        bookDesc: 'Proceedings of the 2023 Library and Information Science Café at the Kadokawa Culture Museum, accompanied by columns on manga cataloging and classification in the Netherlands and the United States.',
+        grantHeading: 'Research Funding',
+        grantTitle: 'Comprehensive Study on the Reception of Manga as Japanese Culture Based on Large-Scale Holdings Surveys of Overseas Libraries',
+        grantMeta: 'JSPS KAKENHI Grant-in-Aid for Scientific Research (C) (Grant No. JP18K11996, Apr 2018 – Mar 2024)',
+        grantMembers: 'PI: Yasuharu Otani / Co-Investigators: Teru Agata, Masaki Eto, Noriko Sugie, Mari Agata, Akiko Hashizume',
+        footerBrand: 'Joint Research Group "PICNIC"',
+        footerFull: 'Project Investigating Cross-cultural Networks and Influence of Comics',
+        footerAuthorityLabel: 'NDL Web NDL Authorities: ',
+        contactTitle: 'Contact',
+        contactBody: 'For inquiries regarding our research, lectures, or media requests, please reach out to individual members via their institutional profiles or researchmap.',
+        footerNote: 'Last updated: December 2026'
+      }
+    };
+
+    const MEMBERS = [
+      { ja: '安形 輝', en: 'Teru Agata', affilJa: '亜細亜大学', affilEn: 'Asia University', rm: 'https://researchmap.jp/agata', orcid: '0000-0002-1593-9323' },
+      { ja: '安形 麻理', en: 'Mari Agata', affilJa: '慶應義塾大学', affilEn: 'Keio University', rm: 'https://researchmap.jp/read0131184', orcid: '0000-0002-0260-2860' },
+      { ja: '江藤 正己', en: 'Masaki Eto', affilJa: '学習院大学', affilEn: 'Gakushuin University', rm: 'https://researchmap.jp/meto', orcid: '0000-0003-2029-6745' },
+      { ja: '大谷 康晴', en: 'Yasuharu Otani', affilJa: '青山学院大学', affilEn: 'Aoyama Gakuin University', rm: 'https://researchmap.jp/read0151162', orcid: '0000-0002-4595-2713' },
+      { ja: '杉江 典子', en: 'Noriko Sugie', affilJa: '東洋大学', affilEn: 'Toyo University', rm: 'https://researchmap.jp/read0203661', orcid: '0009-0004-3006-3368' },
+      { ja: '橋詰 秋子', en: 'Akiko Hashizume', affilJa: '実践女子大学', affilEn: "Jissen Women's University", rm: 'https://researchmap.jp/hasiaki', orcid: '0000-0001-7666-1196' }
+    ];
+
+    const PUBLICATIONS = [
+      {
+        cat: 'intl', year: '2026', dateJa: '2026年8月10–13日', dateEn: 'Aug 10–13, 2026', peer: false,
+        titleJa: 'Transforming Catalog Data into Cultural Insights: Visualizing Global Cross-media Manga Phenomena with an IFLA-LRM based Metadata Schema',
+        titleEn: 'Transforming Catalog Data into Cultural Insights: Visualizing Global Cross-media Manga Phenomena with an IFLA-LRM based Metadata Schema',
+        authorsJa: 'Akiko Hashizume, Mari Agata, Teru Agata, Masaki Eto, Yasuharu Otani, Noriko Sugie',
+        authorsEn: 'Akiko Hashizume, Mari Agata, Teru Agata, Masaki Eto, Yasuharu Otani, Noriko Sugie',
+        venueJa: 'IFLA World Library and Information Congress (WLIC) 2026（釜山, ポスター発表）',
+        venueEn: 'IFLA World Library and Information Congress (WLIC) 2026, Busan, South Korea (Poster)',
+        thumb: './assets/thumbs/2026_ifla.jpg',
+        links: [
+          { type: 'doi', labelJa: 'IFLA Repository', labelEn: 'IFLA Repository', url: 'https://repository.ifla.org/handle/20.500.14598/7441' }
+        ]
+      },
+      {
+        cat: 'domestic', year: '2025', dateJa: '2025年12月13–14日', dateEn: 'Dec 13–14, 2025', peer: false,
+        titleJa: '日本のマンガの翻訳版の差分画像を用いた文字領域の自動検出と情報抽出の試み',
+        titleEn: 'Automatic Detection of Text Regions and Information Extraction Using Difference Images of Translated Japanese Manga Editions (In Japanese)',
+        authorsJa: '安形 輝, 江藤 正己, 安形 麻理, 橋詰 秋子, 杉江 典子, 大谷 康晴',
+        authorsEn: 'Teru Agata, Masaki Eto, Mari Agata, Akiko Hashizume, Noriko Sugie, Yasuharu Otani',
+        venueJa: '第73回日本図書館情報学会研究大会（同志社大学, ポスター発表）, 発表論文集, pp. 95–96',
+        venueEn: '73rd Annual Meeting of the Japan Society of Library and Information Science (JSLIS), Doshisha University (Poster), pp. 95–96',
+        thumb: './assets/thumbs/2025_jslis.jpg',
+        links: [
+          { type: 'slides', labelJa: 'ポスター（Canva）', labelEn: 'Poster (Canva)', url: 'https://www.canva.com/design/DAG5fssXkZU/tJFYlovBG0t8m-8vascT3Q/view?utm_content=DAG5fssXkZU&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h678a519af4' },
+          { type: 'ext', labelJa: 'J-GLOBAL', labelEn: 'J-GLOBAL', url: 'https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202602210981601663' }
+        ]
+      },
+      {
+        cat: 'intl', year: '2025', dateJa: '2025年7月14–18日', dateEn: 'Jul 14–18, 2025', peer: false,
+        titleJa: 'Extracting Information from Differences in Comics of Multi-Language Editions: Focusing on Dialogues, Onomatopoeia, and Annotations',
+        titleEn: 'Extracting Information from Differences in Comics of Multi-Language Editions: Focusing on Dialogues, Onomatopoeia, and Annotations',
+        authorsJa: 'Teru Agata, Mari Agata, Akiko Hashizume, Masaki Eto, Yasuharu Otani',
+        authorsEn: 'Teru Agata, Mari Agata, Akiko Hashizume, Masaki Eto, Yasuharu Otani',
+        venueJa: 'Digital Humanities Conference 2025 (DH2025), Lisbon（口頭発表）, Book of Abstracts, pp. 565–567',
+        venueEn: 'Digital Humanities Conference 2025 (DH2025), Lisbon, Portugal (Oral), Book of Abstracts, pp. 565–567',
+        thumb: './assets/thumbs/2025_dh.jpg',
+        links: [
+          { type: 'doi', labelJa: 'DOI (Zenodo)', labelEn: 'DOI (Zenodo)', url: 'https://doi.org/10.5281/zenodo.19494802' }
+        ]
+      },
+      {
+        cat: 'journal', year: '2025', dateJa: '2025年3月', dateEn: 'Mar 2025', peer: true,
+        titleJa: 'Are Japanese Manga Held in Dutch Libraries? An Analysis of Collection Trends Using Library Metadata',
+        titleEn: 'Are Japanese Manga Held in Dutch Libraries? An Analysis of Collection Trends Using Library Metadata',
+        authorsJa: 'Noriko Sugie, Akiko Hashizume, Djoke Dam, Mari Agata',
+        authorsEn: 'Noriko Sugie, Akiko Hashizume, Djoke Dam, Mari Agata',
+        venueJa: 'Journal of Library Metadata, 25(2), pp. 69–97',
+        venueEn: 'Journal of Library Metadata, 25(2), pp. 69–97',
+        thumb: './assets/thumbs/2025_jlm.jpg',
+        links: [
+          { type: 'doi', labelJa: 'DOI', labelEn: 'DOI', url: 'https://doi.org/10.1080/19386389.2025.2469993' }
+        ]
+      },
+      {
+        cat: 'journal', year: '2025', dateJa: '2025年3月', dateEn: 'Mar 2025', peer: false,
+        titleJa: '世界における日本マンガの翻訳版',
+        titleEn: 'Translated Editions of Japanese Manga Around the World (In Japanese)',
+        authorsJa: '安形 麻理',
+        authorsEn: 'Mari Agata',
+        venueJa: '『極東証券寄附講座2024年度報告書　文献学の世界：書物と言葉』, 慶應義塾大学文学部, pp. 57–63（科研費 18K11996 関連）',
+        venueEn: 'Kyokuto Securities Endowed Course 2024 Report: The World of Philology, Faculty of Letters, Keio University, pp. 57–63',
+        thumb: null, fbVenue: 'Keio University Report',
+        links: []
+      },
+      {
+        cat: 'intl', year: '2024', dateJa: '2024年12月16–20日', dateEn: 'Dec 16–20, 2024', peer: true,
+        titleJa: 'Japanese Manga Translations in UK Public Libraries',
+        titleEn: 'Japanese Manga Translations in UK Public Libraries',
+        authorsJa: 'Teru Agata, Masaki Eto, Akiko Hashizume, Mari Agata, Yasuharu Otani, Noriko Sugie',
+        authorsEn: 'Teru Agata, Masaki Eto, Akiko Hashizume, Mari Agata, Yasuharu Otani, Noriko Sugie',
+        venueJa: "Proceedings of the 24th ACM/IEEE Joint Conference on Digital Libraries (JCDL '24), Hong Kong（ポスター発表）, Article No. 107, pp. 1–2",
+        venueEn: "Proceedings of the 24th ACM/IEEE Joint Conference on Digital Libraries (JCDL '24), Hong Kong, China (Poster), Article No. 107, pp. 1–2",
+        thumb: './assets/thumbs/2024_jcdl.jpg',
+        links: [
+          { type: 'doi', labelJa: 'DOI (ACM)', labelEn: 'DOI (ACM)', url: 'https://doi.org/10.1145/3677389.3702607' },
+          { type: 'slides', labelJa: 'ポスター・スライド（Canva）', labelEn: 'Poster / Slides (Canva)', url: 'https://www.canva.com/design/DAGY8YYYyhU/DMdFFFoxkqTrk0chUKLo3Q/edit?utm_content=DAGY8YYYyhU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton' }
+        ]
+      },
+      {
+        cat: 'book', year: '2024', dateJa: '2024年2月25日', dateEn: 'Feb 25, 2024', peer: false,
+        titleJa: '図書館のマンガを研究する：図書館情報学サイエンスカフェ講演録（JLA Booklet no.16）',
+        titleEn: 'Studying Manga in Libraries: Proceedings of the Library and Information Science Café (JLA Booklet no. 16, in Japanese)',
+        authorsJa: '共同研究グループPICNIC 編著',
+        authorsEn: 'Joint Research Group PICNIC (Ed. & Auth.)',
+        venueJa: '公益社団法人 日本図書館協会, 73p, ISBN: 978-4-8204-2311-9',
+        venueEn: 'Japan Library Association, 73 pp., ISBN: 978-4-8204-2311-9',
+        thumb: './assets/thumbs/2024_booklet.jpg',
+        links: [
+          { type: 'ext', labelJa: 'CiNii Books', labelEn: 'CiNii Books', url: 'http://ci.nii.ac.jp/ncid/BD05901572' }
+        ]
+      },
+      {
+        cat: 'domestic', year: '2023', dateJa: '2023年6月10日', dateEn: 'Jun 10, 2023', peer: false,
+        titleJa: '複数の情報源を用いた日本のマンガ作品の翻訳書誌作成の試み',
+        titleEn: 'An Attempt to Compile a Translation Bibliography of Japanese Manga Using Multiple Information Sources (In Japanese)',
+        authorsJa: '安形 輝, 江藤 正己, 杉江 典子, 橋詰 秋子, 安形 麻理, 大谷 康晴',
+        authorsEn: 'Teru Agata, Masaki Eto, Noriko Sugie, Akiko Hashizume, Mari Agata, Yasuharu Otani',
+        venueJa: '2023年度日本図書館情報学会春季研究集会（帝京平成大学, 口頭発表）, 発表論文集, pp. 47–50',
+        venueEn: 'JSLIS 2023 Spring Conference, Teikyo Heisei University (Oral), pp. 47–50',
+        thumb: './assets/thumbs/2023_jslis.jpg', landscape: true,
+        links: [
+          { type: 'ext', labelJa: 'CiNii Research', labelEn: 'CiNii Research', url: 'https://cir.nii.ac.jp/crid/1520296841726752512?lang=ja' }
+        ]
+      },
+      {
+        cat: 'journal', year: '2023', dateJa: '2023年3月', dateEn: 'Mar 2023', peer: false,
+        titleJa: 'アメリカの図書館はコミックをどのように組織化しているのか',
+        titleEn: 'How Do Libraries in the United States Organize Comics? (In Japanese)',
+        authorsJa: '橋詰 秋子',
+        authorsEn: 'Akiko Hashizume',
+        venueJa: '『実践女子大学短期大学部紀要』, 第44号, pp. 91–102（科研費 18K11996 関連）',
+        venueEn: "Jissen Women's Junior College Review, No. 44, pp. 91–102",
+        thumb: null, fbVenue: "Jissen Women's Jr. College Review",
+        links: [
+          { type: 'doi', labelJa: 'DOI', labelEn: 'DOI', url: 'https://doi.org/10.34388/1157.00002386' }
+        ]
+      },
+      {
+        cat: 'journal', year: '2023', dateJa: '2023年3月', dateEn: 'Mar 2023', peer: false,
+        titleJa: '日本マンガの海外進出状況調査における多言語版Wikipedia記事分析の可能性',
+        titleEn: 'Exploring the Potential of Multilingual Wikipedia Article Analysis for Investigating the Overseas Expansion of Japanese Manga (In Japanese)',
+        authorsJa: '江藤 正己, 安形 輝',
+        authorsEn: 'Masaki Eto, Teru Agata',
+        venueJa: '『学習院女子大学紀要』, 第25号, pp. 43–54',
+        venueEn: "Bulletin of Gakushuin Women's College, No. 25, pp. 43–54",
+        thumb: null, fbVenue: "Bulletin of Gakushuin Women's College",
+        links: [
+          { type: 'pdf', labelJa: '機関リポジトリ', labelEn: 'Repository', url: 'https://glim-re.repo.nii.ac.jp/records/5581' }
+        ]
+      },
+      {
+        cat: 'event', year: '2023', dateJa: '2023年3月5日', dateEn: 'Mar 5, 2023', peer: false,
+        titleJa: '図書館情報学サイエンスカフェ「図書館の書誌・所蔵データを用いたマンガ研究」',
+        titleEn: 'Library and Information Science Café: "Manga Research Using Library Bibliographic and Holdings Data"',
+        authorsJa: '共同研究グループPICNIC 主催',
+        authorsEn: 'Organized by Joint Research Group PICNIC',
+        venueJa: '角川武蔵野ミュージアム レクチャールーム（対面・Zoomオンライン併用）',
+        venueEn: 'Kadokawa Culture Museum Lecture Room & Online (Zoom)',
+        thumb: './assets/thumbs/2023_sciencecafe.jpg', landscape: true,
+        links: [
+          { type: 'ext', labelJa: 'イベントページ', labelEn: 'Event Website', url: 'https://sites.google.com/jissen.ac.jp/picnicevent2023' }
+        ]
+      },
+      {
+        cat: 'domestic', year: '2022', dateJa: '2022年10月29–30日', dateEn: 'Oct 29–30, 2022', peer: false,
+        titleJa: '各国版Wikipediaの記述を活用した日本のマンガ作品の翻訳書誌作成の試み',
+        titleEn: 'Compiling a Translation Bibliography of Japanese Manga Utilizing Multilingual Wikipedia Descriptions (In Japanese)',
+        authorsJa: '安形 輝, 江藤 正己, 杉江 典子, 橋詰 秋子, 安形 麻理, 大谷 康晴',
+        authorsEn: 'Teru Agata, Masaki Eto, Noriko Sugie, Akiko Hashizume, Mari Agata, Yasuharu Otani',
+        venueJa: '第70回日本図書館情報学会研究大会（東北学院大学, ポスター発表）, 発表論文集, pp. 79–80',
+        venueEn: '70th Annual Meeting of JSLIS, Tohoku Gakuin University (Poster), pp. 79–80',
+        thumb: './assets/thumbs/2022_jslis.jpg',
+        links: [
+          { type: 'slides', labelJa: 'ポスター（OneDrive）', labelEn: 'Poster (OneDrive)', url: 'https://1drv.ms/b/s!AiMi7UZel48tnfs3H-mkNlj6Zkm0cQ?e=FH9Mln' }
+        ]
+      },
+      {
+        cat: 'domestic', year: '2021', dateJa: '2021年10月16–17日', dateEn: 'Oct 16–17, 2021', peer: false,
+        titleJa: 'ウェブ上の集合知を応用した日本マンガ翻訳書誌作成の試み',
+        titleEn: 'An Attempt to Create a Translation Bibliography of Japanese Manga Using Collective Intelligence on the Web (In Japanese)',
+        authorsJa: '安形 輝, 大谷 康晴, 江藤 正己, 杉江 典子, 安形 麻理, 橋詰 秋子',
+        authorsEn: 'Teru Agata, Yasuharu Otani, Masaki Eto, Noriko Sugie, Mari Agata, Akiko Hashizume',
+        venueJa: '第69回日本図書館情報学会研究大会（熊本学園大学, ポスター発表）, 発表論文集, pp. 63–64',
+        venueEn: '69th Annual Meeting of JSLIS, Kumamoto Gakuen University (Poster), pp. 63–64',
+        thumb: './assets/thumbs/2021_jslis.jpg',
+        links: []
+      },
+      {
+        cat: 'domestic', year: '2020', dateJa: '2020年6月6日', dateEn: 'Jun 6, 2020', peer: false,
+        titleJa: '日本のマンガ著者の国際的な受容：VIAFと日本全国書誌を組み合わせた分析',
+        titleEn: 'International Reception of Japanese Manga Authors: An Analysis Combining VIAF and the Japanese National Bibliography (In Japanese)',
+        authorsJa: '安形 輝, 江藤 正己, 杉江 典子, 橋詰 秋子, 大谷 康晴',
+        authorsEn: 'Teru Agata, Masaki Eto, Noriko Sugie, Akiko Hashizume, Yasuharu Otani',
+        venueJa: '2020年度日本図書館情報学会春季研究集会（口頭発表）, 発表論文集, pp. 29–32',
+        venueEn: 'JSLIS 2020 Spring Conference (Oral), pp. 29–32',
+        thumb: './assets/thumbs/2020_jslis.jpg', landscape: true,
+        links: []
+      },
+      {
+        cat: 'domestic', year: '2019', dateJa: '2019年11月16日', dateEn: 'Nov 16, 2019', peer: false,
+        titleJa: '日本マンガの国際的受容に関する予備調査：翻訳版の書誌学的な調査項目の検討',
+        titleEn: 'A Preliminary Study on the International Reception of Japanese Manga: Examining Bibliographical Survey Items for Translated Editions (In Japanese)',
+        authorsJa: '大谷 康晴, 安形 麻理, 橋詰 秋子, 安形 輝, 杉江 典子, 江藤 正己',
+        authorsEn: 'Yasuharu Otani, Mari Agata, Akiko Hashizume, Teru Agata, Noriko Sugie, Masaki Eto',
+        venueJa: '2019年度三田図書館・情報学会研究大会（慶應義塾大学, 口頭発表）, 発表論文集, pp. 1–4',
+        venueEn: '2019 Annual Meeting of the Mita Society for Library and Information Science (MSLIS), Keio University (Oral), pp. 1–4',
+        thumb: null, fbVenue: 'MSLIS 2019',
+        links: [
+          { type: 'pdf', labelJa: '予稿 PDF', labelEn: 'Proceedings PDF', url: 'http://www.mslis.jp/am2019yoko/01_otani.pdf' }
+        ]
+      },
+      {
+        cat: 'intl', year: '2019', dateJa: '2019年6月2–6日', dateEn: 'Jun 2–6, 2019', peer: true,
+        titleJa: 'Using VIAF Dataset and the National Bibliography for Identifying and Listing Comics and Manga Authors',
+        titleEn: 'Using VIAF Dataset and the National Bibliography for Identifying and Listing Comics and Manga Authors',
+        authorsJa: 'Yasuharu Otani, Teru Agata, Akiko Hashizume, Masaki Eto, Mari Agata, Noriko Sugie',
+        authorsEn: 'Yasuharu Otani, Teru Agata, Akiko Hashizume, Masaki Eto, Mari Agata, Noriko Sugie',
+        venueJa: "Proceedings of the 2019 ACM/IEEE Joint Conference on Digital Libraries (JCDL '19), Urbana-Champaign, IL, USA（ポスター発表）, pp. 422–423",
+        venueEn: "Proceedings of the 2019 ACM/IEEE Joint Conference on Digital Libraries (JCDL '19), Urbana-Champaign, IL, USA (Poster), pp. 422–423",
+        thumb: './assets/thumbs/2019_jcdl.jpg', landscape: true,
+        links: [
+          { type: 'doi', labelJa: 'DOI (IEEE)', labelEn: 'DOI (IEEE)', url: 'https://doi.org/10.1109/JCDL.2019.00100' },
+          { type: 'slides', labelJa: 'ポスター PDF（Dropbox）', labelEn: 'Poster PDF (Dropbox)', url: 'https://www.dropbox.com/s/xg7e1if6vd17x23/Poster20190604forPublish.pdf?dl=0' }
+        ]
+      },
+      {
+        cat: 'domestic', year: '2018', dateJa: '2018年11月4日', dateEn: 'Nov 4, 2018', peer: false,
+        titleJa: '米国議会図書館における日本のマンガの所蔵',
+        titleEn: 'Japanese Manga Holdings in the Library of Congress (In Japanese)',
+        authorsJa: '大谷 康晴, 安形 輝, 橋詰 秋子, 江藤 正己, 安形 麻理, 杉江 典子',
+        authorsEn: 'Yasuharu Otani, Teru Agata, Akiko Hashizume, Masaki Eto, Mari Agata, Noriko Sugie',
+        venueJa: '第66回日本図書館情報学会研究大会（琉球大学, ポスター発表）, 発表論文集, pp. 115–116',
+        venueEn: '66th Annual Meeting of JSLIS, University of the Ryukyus (Poster), pp. 115–116',
+        thumb: null, fbVenue: 'JSLIS 2018 Poster',
+        links: [
+          { type: 'slides', labelJa: '発表資料（SpeakerDeck）', labelEn: 'Slides (SpeakerDeck)', url: 'https://speakerdeck.com/tel_agata/japanese-manga-in-the-library-of-congress' }
+        ]
+      },
+      {
+        cat: 'journal', year: '2017', dateJa: '2017年11月', dateEn: 'Nov 2017', peer: false,
+        titleJa: '日本の大学図書館におけるマンガの所蔵状況（特集・招待）',
+        titleEn: 'Holdings of Manga in Japanese University Libraries (Invited, in Japanese)',
+        authorsJa: '安形 輝',
+        authorsEn: 'Teru Agata',
+        venueJa: '『図書館雑誌』, 111(11), pp. 722–725',
+        venueEn: 'The Library Journal (Toshokan Zasshi), 111(11), pp. 722–725',
+        thumb: null, fbVenue: '図書館雑誌 111(11)',
+        links: []
+      },
+      {
+        cat: 'domestic', year: '2017', dateJa: '2017年10月7日', dateEn: 'Oct 7, 2017', peer: false,
+        titleJa: '大学図書館の所蔵情報に基づくマンガの類型化',
+        titleEn: 'Categorization of Manga Based on University Library Holdings Data (In Japanese)',
+        authorsJa: '江藤 正己, 安形 輝, 杉江 典子, 大谷 康晴, 安形 麻理, 橋詰 秋子',
+        authorsEn: 'Masaki Eto, Teru Agata, Noriko Sugie, Yasuharu Otani, Mari Agata, Akiko Hashizume',
+        venueJa: '2017年度三田図書館・情報学会研究大会（慶應義塾大学, 口頭発表）, 発表論文集, pp. 37–40',
+        venueEn: '2017 Annual Meeting of MSLIS, Keio University (Oral), pp. 37–40',
+        thumb: null, fbVenue: 'MSLIS 2017',
+        links: [
+          { type: 'pdf', labelJa: '予稿 PDF', labelEn: 'Proceedings PDF', url: 'http://www.mslis.jp/am2017yoko/10_eto_rev.pdf' }
+        ]
+      },
+      {
+        cat: 'intl', year: '2017', dateJa: '2017年6月19–23日', dateEn: 'Jun 19–23, 2017', peer: true,
+        titleJa: 'Can Japanese Manga Be Automatically Classified from Public Library Holdings?',
+        titleEn: 'Can Japanese Manga Be Automatically Classified from Public Library Holdings?',
+        authorsJa: 'Masaki Eto, Teru Agata, Noriko Sugie, Yasuharu Otani, Mari Agata',
+        authorsEn: 'Masaki Eto, Teru Agata, Noriko Sugie, Yasuharu Otani, Mari Agata',
+        venueJa: "Proceedings of the 17th ACM/IEEE Joint Conference on Digital Libraries (JCDL '17), Toronto, ON, Canada（ポスター発表）, pp. 287–288",
+        venueEn: "Proceedings of the 17th ACM/IEEE Joint Conference on Digital Libraries (JCDL '17), Toronto, ON, Canada (Poster), pp. 287–288",
+        thumb: null, fbVenue: "JCDL '17 Toronto",
+        links: [
+          { type: 'doi', labelJa: 'DOI (IEEE)', labelEn: 'DOI (IEEE)', url: 'https://doi.org/10.1109/JCDL.2017.7991593' }
+        ]
+      },
+      {
+        cat: 'domestic', year: '2016', dateJa: '2016年10月29日', dateEn: 'Oct 29, 2016', peer: false,
+        titleJa: '日本の公立図書館におけるマンガの所蔵状況',
+        titleEn: 'Holdings of Manga in Japanese Public Libraries (In Japanese)',
+        authorsJa: '安形 輝, 杉江 典子, 安形 麻理, 江藤 正己, 大谷 康晴, 橋詰 秋子',
+        authorsEn: 'Teru Agata, Noriko Sugie, Mari Agata, Masaki Eto, Yasuharu Otani, Akiko Hashizume',
+        venueJa: '2016年度三田図書館・情報学会研究大会（慶應義塾大学, 口頭発表）, 発表論文集, pp. 25–28',
+        venueEn: '2016 Annual Meeting of MSLIS, Keio University (Oral), pp. 25–28',
+        thumb: './assets/thumbs/2016_mslis.jpg', landscape: true,
+        links: [
+          { type: 'pdf', labelJa: '予稿 PDF', labelEn: 'Proceedings PDF', url: 'http://www.mslis.jp/am2016yoko/07_agata_rev.pdf' }
+        ]
+      }
+    ];
+
+    let currentLang = 'ja';
+    let currentFilter = 'all';
+
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('lang');
+      if (q === 'ja' || q === 'en') return q;
+      try {
+        const saved = localStorage.getItem('picnic_lang');
+        if (saved === 'ja' || saved === 'en') return saved;
+      } catch (e) {}
+      const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ja'];
+      return langs.some(l => l.toLowerCase().startsWith('ja')) ? 'ja' : 'en';
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      try { localStorage.setItem('picnic_lang', lang); } catch (e) {}
+      document.documentElement.lang = lang;
+      document.title = UI[lang].pageTitle;
+      document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      renderAll();
+    }
+
+    function setFilter(cat) {
+      currentFilter = cat;
+      renderPublications();
+    }
+
+    function renderAll() {
+      const t = UI[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+
+      // About body & stats
+      document.getElementById('about-body').innerHTML = t.aboutParas.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('about-stats').innerHTML = t.stats.map(s => `
+        <div class="stat-card">
+          <div class="stat-num">${s.num}</div>
+          <div class="stat-label">${s.label}</div>
+        </div>
+      `).join('');
+
+      // Themes
+      document.getElementById('themes-grid').innerHTML = t.themes.map((th, i) => `
+        <div class="theme-card">
+          <div class="theme-num">0${i + 1}</div>
+          <h3>${th.title}</h3>
+          <p>${th.desc}</p>
+        </div>
+      `).join('');
+
+      // Members
+      const sortedMembers = [...MEMBERS].sort((a, b) =>
+        currentLang === 'ja' ? a.ja.localeCompare(b.ja, 'ja') : a.en.split(' ').slice(-1)[0].localeCompare(b.en.split(' ').slice(-1)[0])
+      );
+      document.getElementById('members-grid').innerHTML = sortedMembers.map(m => `
+        <div class="member-card">
+          <div>
+            <h3 class="member-name">${currentLang === 'ja' ? m.ja : m.en}</h3>
+            <p class="member-subname">${currentLang === 'ja' ? m.en : m.ja}</p>
+            <div class="member-affil">${currentLang === 'ja' ? m.affilJa : m.affilEn}</div>
+          </div>
+          <div class="member-links">
+            <a class="ext-pill" href="${m.rm}" target="_blank" rel="noopener">researchmap ↗</a>
+            <a class="ext-pill doi" href="https://orcid.org/${m.orcid}" target="_blank" rel="noopener">ORCID ↗</a>
+          </div>
+        </div>
+      `).join('');
+
+      // Featured Book & Grant
+      document.getElementById('featured-grid').innerHTML = `
+        <div class="feature-box">
+          <div class="book-layout">
+            <img src="./assets/thumbs/2024_booklet.jpg" alt="JLA Booklet no.16" onclick="openLightbox('./assets/thumbs/2024_booklet.jpg', '${t.bookHeading.replace(/'/g, "\\'")}')">
+            <div>
+              <h3>${t.bookHeading}</h3>
+              <p style="font-weight:600;color:var(--text);margin-bottom:8px;">${t.bookMeta}</p>
+              <p>${t.bookDesc}</p>
+              <div class="pub-links">
+                <a class="ext-pill" href="http://ci.nii.ac.jp/ncid/BD05901572" target="_blank" rel="noopener">CiNii Books ↗</a>
+                <a class="ext-pill" href="https://sites.google.com/jissen.ac.jp/picnicevent2023" target="_blank" rel="noopener">${currentLang === 'ja' ? 'サイエンスカフェ案内' : 'Science Café Page'} ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-box">
+          <div class="section-label" style="margin-bottom:8px;">KAKENHI</div>
+          <h3>${t.grantTitle}</h3>
+          <p style="font-weight:600;color:var(--text);margin-bottom:8px;">${t.grantMeta}</p>
+          <p>${t.grantMembers}</p>
+          <div class="pub-links">
+            <a class="ext-pill doi" href="https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-18K11996" target="_blank" rel="noopener">KAKEN 18K11996 ↗</a>
+          </div>
+        </div>
+      `;
+
+      renderPublications();
+    }
+
+    function renderPublications() {
+      const t = UI[currentLang];
+      const counts = { all: PUBLICATIONS.length };
+      PUBLICATIONS.forEach(p => { counts[p.cat] = (counts[p.cat] || 0) + 1; });
+
+      document.getElementById('pub-filters').innerHTML = t.filters.map(f => `
+        <button type="button" class="filter-btn ${currentFilter === f.id ? 'active' : ''}" onclick="setFilter('${f.id}')">
+          ${f.label}<span class="filter-count">(${counts[f.id] || 0})</span>
+        </button>
+      `).join('');
+
+      const items = currentFilter === 'all' ? PUBLICATIONS : PUBLICATIONS.filter(p => p.cat === currentFilter);
+      document.getElementById('pub-list').innerHTML = items.map(p => {
+        const title = currentLang === 'ja' ? p.titleJa : p.titleEn;
+        const authors = currentLang === 'ja' ? p.authorsJa : p.authorsEn;
+        const venue = currentLang === 'ja' ? p.venueJa : p.venueEn;
+        const date = currentLang === 'ja' ? p.dateJa : p.dateEn;
+        const safeTitle = title.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+
+        const thumbHtml = p.thumb
+          ? `<div class="pub-thumb-wrap ${p.landscape ? 'landscape' : ''}" onclick="openLightbox('${p.thumb}', '${safeTitle}')">
+               <img src="${p.thumb}" alt="${safeTitle}" loading="lazy">
+               <span class="pub-thumb-zoom">${t.zoomLabel}</span>
+             </div>`
+          : `<div class="pub-thumb-wrap" style="cursor:default;">
+               <div class="pub-cover-fallback cat-${p.cat}">
+                 <div class="fb-year">${p.year}</div>
+                 <div class="fb-venue">${p.fbVenue || t.catLabels[p.cat]}</div>
+               </div>
+             </div>`;
+
+        const linksHtml = p.links.map(l => {
+          const lbl = currentLang === 'ja' ? l.labelJa : l.labelEn;
+          const cls = l.type === 'doi' ? 'doi' : l.type === 'slides' ? 'slides' : l.type === 'pdf' ? 'pdf' : '';
+          return `<a class="ext-pill ${cls}" href="${l.url}" target="_blank" rel="noopener">${lbl} ↗</a>`;
+        }).join('');
+
+        return `
+          <article class="pub-card">
+            ${thumbHtml}
+            <div>
+              <div class="pub-meta-top">
+                <span class="pub-badge ${p.cat}">${t.catLabels[p.cat]}</span>
+                ${p.peer ? `<span class="pub-badge peer">${t.peerBadge}</span>` : ''}
+                <span class="pub-date">${date}</span>
+              </div>
+              <h3 class="pub-title">${title}</h3>
+              <p class="pub-authors">${authors}</p>
+              <p class="pub-venue">${venue}</p>
+              ${linksHtml ? `<div class="pub-links">${linksHtml}</div>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    function toggleMobileMenu() {
+      document.getElementById('mobile-drawer').classList.toggle('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    setLang(detectInitialLang());
+  </script>
+</body>
+</html>
